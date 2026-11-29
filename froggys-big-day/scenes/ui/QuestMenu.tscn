@@ -61,7 +61,7 @@ offset_transform_position = Vector2(180, 55)
 split_offsets = PackedInt32Array(0, 0)
 
 [node name="QuestList" type="ItemList" parent="Panel/MarginContainer/VBoxContainer/HSplitContainer/MainQuests" unique_id=1498017196]
-custom_minimum_size = Vector2(200, 200)
+custom_minimum_size = Vector2(300, 200)
 layout_mode = 2
 offset_transform_enabled = true
 theme_override_colors/font_color = Color(0.22745098, 0.36862746, 0.20392157, 1)
@@ -93,10 +93,10 @@ layout_mode = 2
 [node name="SideQuests" type="HSplitContainer" parent="Panel/MarginContainer/VBoxContainer/HSplitContainer/MainQuests" unique_id=548376011]
 layout_mode = 2
 offset_transform_enabled = true
-offset_transform_position = Vector2(600, 0)
+offset_transform_position = Vector2(510, 0)
 
 [node name="QuestList" type="ItemList" parent="Panel/MarginContainer/VBoxContainer/HSplitContainer/MainQuests/SideQuests" unique_id=56387]
-custom_minimum_size = Vector2(200, 200)
+custom_minimum_size = Vector2(300, 200)
 layout_mode = 2
 offset_transform_position = Vector2(170, 55)
 

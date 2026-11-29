@@ -56,7 +56,8 @@ func close_menu() -> void:
 func refresh_quest_list() -> void:
 	quest_list.clear()
 	for quest in QuestManager.active_quests:
-		var index := quest_list.add_item(quest.title)
+		var image = load(quest.image_path)
+		var index := quest_list.add_item(quest.title, image)
 		quest_list.set_item_metadata(index, quest)
 	clear_details()
 		

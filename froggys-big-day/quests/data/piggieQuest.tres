@@ -8,4 +8,5 @@ id = "piggieQuest"
 title = "The Lost Gems"
 description = "Piggie needs her gems! Help find them and bring them back to her!"
 objectives = Array[String](["Find the gems", "Bring the gems to Piggie"])
+image_path = "res://assets/art/sprites/Gem_icon.png"
 metadata/_custom_type_script = "uid://cqchtwqel3tem"
