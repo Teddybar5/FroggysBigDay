@@ -56,7 +56,7 @@ dialogue_knot = "piggy"
 quest_id = "piggieQuest"
 required_item = "Gems"
 
-[node name="Grandpa" parent="." unique_id=1134941551 instance=ExtResource("6_3ijqg")]
+[node name="Grandpa" parent="." unique_id=1134941551 groups=["minimap_npc"] instance=ExtResource("6_3ijqg")]
 position = Vector2(83, 572)
 scale = Vector2(2.5, 2.5)
 dialogue_knot = "grandpa"
