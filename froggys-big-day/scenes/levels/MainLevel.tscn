@@ -2,6 +2,9 @@
 
 [ext_resource type="PackedScene" uid="uid://bbdarh4ao4lf8" path="res://scenes/characters/player_character.tscn" id="1_ngxpg"]
 [ext_resource type="PackedScene" uid="uid://dgjduxp5wgooe" path="res://assets/art/Tilemaps/Forest.tscn" id="2_mk31d"]
+[ext_resource type="PackedScene" uid="uid://ufldavpw5g0t" path="res://scenes/characters/npc_1.tscn" id="3_u0b8w"]
+[ext_resource type="PackedScene" uid="uid://fl7st6i3hin4" path="res://scenes/characters/npc_2.tscn" id="5_7yo45"]
+[ext_resource type="Texture2D" uid="uid://d1rivvlwo5bjn" path="res://assets/art/sprites/AppleTree.png" id="5_pfyi3"]
 [ext_resource type="PackedScene" uid="uid://7crckt4mcknp" path="res://scenes/characters/npc_0.tscn" id="6_3ijqg"]
 [ext_resource type="PackedScene" uid="uid://brtfdeeglmijt" path="res://scenes/ui/DialogueScrollBox.tscn" id="6_32pff"]
 [ext_resource type="PackedScene" uid="uid://dhpsnoy3sryjx" path="res://scenes/Items/flower_0.tscn" id="6_214bh"]
@@ -18,6 +21,8 @@
 [ext_resource type="Resource" uid="uid://dkms40ys367iu" path="res://writing/tempInk.ink.json" id="12_sqrxc"]
 [ext_resource type="PackedScene" uid="uid://cc32ueq3ht6g5" path="res://scenes/ui/miniMap.tscn" id="14_qd7ug"]
 [ext_resource type="PackedScene" uid="uid://6snwrejtmlib" path="res://scenes/ui/QuestMenu.tscn" id="14_viy5o"]
+[ext_resource type="Texture2D" uid="uid://cvi8165y3tm2k" path="res://assets/art/sprites/Plum_tree.png" id="21_hfayo"]
+[ext_resource type="Texture2D" uid="uid://caqk5r2pxe5vd" path="res://assets/art/sprites/well.png" id="22_evf6v"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ri2x3"]
 shader = ExtResource("11_qb1ua")
@@ -48,19 +53,31 @@ z_index = 1
 position = Vector2(437, 300)
 scale = Vector2(1.5, 1.5)
 
-[node name="Piggy" parent="." unique_id=2014059936 groups=["minimap_npc"] instance=ExtResource("6_3ijqg")]
-position = Vector2(433, 185)
+[node name="Piggy" parent="." unique_id=1428438070 instance=ExtResource("3_u0b8w")]
+position = Vector2(471.00006, 112.00003)
 scale = Vector2(2.5, 2.5)
 dialogue_knot = "piggy"
 quest_id = "piggieQuest"
 required_item = "Gems"
-tint = Color(0.8368277, 9.62615e-07, 0.47295004, 1)
 
-[node name="Grandpa" parent="." unique_id=1134941551 instance=ExtResource("6_3ijqg")]
+[node name="Grandpa" parent="." unique_id=1134941551 groups=["minimap_npc"] instance=ExtResource("6_3ijqg")]
 position = Vector2(83, 572)
 scale = Vector2(2.5, 2.5)
 dialogue_knot = "grandpa"
 required_item = "Gems"
+
+[node name="AppleTree" type="Sprite2D" parent="." unique_id=1464896848]
+position = Vector2(-2, -158)
+texture = ExtResource("5_pfyi3")
+
+[node name="PlumTree" type="Sprite2D" parent="." unique_id=2118239363]
+position = Vector2(135, -180)
+texture = ExtResource("21_hfayo")
+
+[node name="Rabbit" parent="." unique_id=1226768825 instance=ExtResource("5_7yo45")]
+position = Vector2(67, -132)
+scale = Vector2(1.7064183, 1.6595985)
+dialogue_knot = "rabbit"
 
 [node name="Flower0" parent="." unique_id=1809817678 groups=["minimap_item"] instance=ExtResource("6_214bh")]
 position = Vector2(122, 104)
@@ -79,6 +96,10 @@ scale = Vector2(0.8031249, 0.9875)
 position = Vector2(545, 662)
 scale = Vector2(0.99999994, 1)
 texture = ExtResource("8_7yo45")
+
+[node name="Well" type="Sprite2D" parent="." unique_id=238715202]
+position = Vector2(527, -78)
+texture = ExtResource("22_evf6v")
 
 [node name="SkillCheckManager" type="Node" parent="." unique_id=805111120]
 script = ExtResource("8_3ijqg")

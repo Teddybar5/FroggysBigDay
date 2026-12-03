@@ -20,8 +20,11 @@ func show_options(options: Array[String]) -> void:
 	
 
 func _on_meta_clicked(meta: Variant) -> void:
+	var image = load("res://assets/art/sprites/Frog_portrait.png")
 	var index := int(meta)
-	dialogue.append_text("\n" + _options[index] + "\n")
+	dialogue.append_text("\n")
+	dialogue.add_image(image)
+	dialogue.append_text(" " + _options[index] + "\n")
 	text = ""
 	dialogue.on_option()
 	option_selected.emit(index)

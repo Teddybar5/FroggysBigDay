@@ -19,6 +19,7 @@ const DEFAULT_PAUSE := 1.0
 var _story_loaded := false
 var _story_failed := false
 
+var speaker_icons: Dictionary = {"Player": "res://assets/art/sprites/Frog_portrait.png", "Piggy": "res://assets/art/sprites/Piggy_portrait.png", "Grandpa": "res://assets/art/sprites/Grandpa_portrait.png", "Rabbit": "res://assets/art/sprites/Rabbit_portrait.png"}
 
 func _ready() -> void:
 	if story_path.is_empty():
@@ -65,6 +66,12 @@ func start_dialogue(knot: String, variables: Dictionary = {}) -> bool:
 				if first_line:
 					text = "\n" + text
 					first_line = false
+				for tag: String in ink_player.current_tags:
+					tag = tag.strip_edges()
+					if tag.begins_with("speaker:"):
+						var image = load(speaker_icons[tag.trim_prefix("speaker:").strip_edges()])
+						dialogue.add_image(image)
+						dialogue.append_text(" ")
 				dialogue.append_text(text)
 				dialogue.on_option()
 			await _handle_tags(ink_player.current_tags)
@@ -105,5 +112,5 @@ func _handle_tags(tags: Array) -> void:
 			QuestManager.accept_quest(tag.trim_prefix("quest:").strip_edges())
 		elif tag.begins_with("give:"):
 			player_character.inventory.append(tag.trim_prefix("give:").strip_edges())
-
+			
 	await get_tree().create_timer(pause).timeout

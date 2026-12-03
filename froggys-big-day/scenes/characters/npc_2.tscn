@@ -1,0 +1,112 @@
+[gd_scene format=3 uid="uid://fl7st6i3hin4"]
+
+[ext_resource type="Script" uid="uid://cq4mfftk1eff" path="res://scripts/npc.gd" id="1_3ee6s"]
+[ext_resource type="Texture2D" uid="uid://c1rptm7xblxhf" path="res://assets/art/sprites/rabbit_sprite.png" id="2_6v02x"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dfgc3"]
+atlas = ExtResource("2_6v02x")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kcpqf"]
+atlas = ExtResource("2_6v02x")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dkigw"]
+atlas = ExtResource("2_6v02x")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_egfe1"]
+atlas = ExtResource("2_6v02x")
+region = Rect2(0, 96, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gc527"]
+atlas = ExtResource("2_6v02x")
+region = Rect2(48, 96, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mr8fx"]
+atlas = ExtResource("2_6v02x")
+region = Rect2(96, 96, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yjopu"]
+atlas = ExtResource("2_6v02x")
+region = Rect2(0, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ctxcv"]
+atlas = ExtResource("2_6v02x")
+region = Rect2(48, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jvqqv"]
+atlas = ExtResource("2_6v02x")
+region = Rect2(96, 48, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_i8sac"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dfgc3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kcpqf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dkigw")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_egfe1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gc527")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mr8fx")
+}],
+"loop": 1,
+"name": &"walk_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yjopu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ctxcv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jvqqv")
+}],
+"loop": 1,
+"name": &"walk_right",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_cax1j"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6sx2h"]
+size = Vector2(144, 88.8)
+
+[node name="Rabbit" type="CharacterBody2D" unique_id=1226768825 groups=["minimap_npc"]]
+scale = Vector2(2.5, 2.5)
+script = ExtResource("1_3ee6s")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1667968628]
+sprite_frames = SubResource("SpriteFrames_i8sac")
+animation = &"walk_right"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=444523646]
+position = Vector2(1.5999999, -5.5999994)
+shape = SubResource("CircleShape2D_cax1j")
+
+[node name="InteractionArea" type="Area2D" parent="." unique_id=2078609424]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=635413942]
+position = Vector2(3.9999933, 3.5999968)
+scale = Vector2(0.9999998, 0.9999998)
+shape = SubResource("RectangleShape2D_6sx2h")
+
+[connection signal="body_entered" from="InteractionArea" to="." method="_on_interaction_area_body_entered"]
+[connection signal="body_exited" from="InteractionArea" to="." method="_on_interaction_area_body_exited"]
