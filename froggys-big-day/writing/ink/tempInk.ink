@@ -24,9 +24,11 @@ VAR Carrots = false
 
 VAR intro_done = false
 VAR gems_returned = false
+VAR talked_to_piggy = false
 VAR talked_to_grandpa = false
 VAR declined_offer = false
 VAR grandpa_quest_accepted = false
+VAR rabbit_quest_accepted = false
 VAR carrots_returned = false
 
 // ---------- Set from Godot before each conversation ----------
@@ -57,6 +59,7 @@ VAR check_passed = false
 === piggy_intro ===
 The player wakes up in a cartoonish world.
 Piggy: Hey there pal! It seems like you dozed off there for a second. Do you know where you are? # speaker: Piggy
+~ talked_to_piggy = true
 * [Of course I do!]
     Piggy: That's great! # speaker: Piggy
 * [I'm not sure]
@@ -119,7 +122,7 @@ You come across a bag overflowing with gems, that seems to be almost buried behi
 Grandpa Piggy: Well hey there! You're a hale and hearty lookin' Frog! # speaker: Grandpa
 ~ talked_to_grandpa = true
 - (chat)
-* {not has_gems} [I'm looking for a sack of gems, have you seen it?]
+* {not has_gems and talked_to_piggy} [I'm looking for a sack of gems, have you seen it?]
     Grandpa Piggy: Oh, I think I saw them by the well! Or mabye the back porch? Either or. # speaker: Grandpa
     -> chat
 * {has_gems} [I came by to get something]
@@ -127,9 +130,12 @@ Grandpa Piggy: Well hey there! You're a hale and hearty lookin' Frog! # speaker:
     Player: Yes. # speaker: Player
     Grandpa Piggy: Well that's good! # speaker: Grandpa
     -> chat
-* [How do you know Piggy?]
+* {talked_to_piggy} [How do you know Piggy?]
     Grandpa Piggy: They're my grandkid! Always were a bit forgetful though. # speaker: Grandpa
     -> chat
+* {not talked_to_piggy} [Who are you?]
+    Grandpa Piggy: Why, everyone knows me! I'm the best carrot farmer there is around here! # speaker: Grandpa
+    ->chat
 + {chat > 2} [I have to go]
     Grandpa Piggy: Well I hope to see you again! # speaker: Grandpa
     -> DONE
@@ -158,7 +164,7 @@ Grandpa Piggy: Hi there! You're a hale and hearty lookin' fellow! # speaker: Gra
     -> DONE
 
 === grandpa_first ===
-Grandpa Piggy: That's great. Recently there's been some problems keeping my carrots intact. The dang Rabbit that lives at the (TODO: location) is stealing them I think. I need you to go and talk to him! I don't want no trouble and I'm too old myself to make the trek. # speaker: Grandpa
+Grandpa Piggy: That's great. Recently there's been some problems keeping my carrots intact. The dang Rabbit that lives at the fruit grove is stealing them I think. I need you to go and talk to him! I don't want no trouble and I'm too old myself to make the trek. # speaker: Grandpa
 - (rab)
 * [What makes you think he's stealing them?]
     Grandpa Piggy: I see his damn sillouette out my window at night, it sure seems obvious. # speaker: Grandpa
@@ -181,6 +187,7 @@ Grandpa Piggy: Howdy! Did you get my carrots? # speaker: Grandpa
     Grandpa Piggy: Why thank you Frog! Tell me, did he give you a hard time? # speaker: Grandpa
     -> grandpa_debrief
 + {Contract} [Mr. Rabbit told me about your guys' contract]
+
     -> grandpa_contract
 + [Not yet.]
     Grandpa Piggy: Well you better get a move on! # speaker: Grandpa
@@ -191,14 +198,20 @@ Grandpa Piggy: Howdy! Did you get my carrots? # speaker: Grandpa
     Grandpa Piggy: Oh well, hopefully I won't see him again over here. It really is scary seeing that guy outside my window at night. # speaker: Grandpa
     -> DONE
 * {Contract and BadTermsRabbit} [He definitely wasn't happy about giving them over. He mentioned something about a contract also?]
-    Grandpa Piggy: HA! That guy can't read. He thinks all he had to do was fix my wagon. It said at the bottom clear as day that (TODO: finish this line) # speaker: Grandpa
+    Grandpa Piggy: HA! That guy can't read. He thinks all he had to do was fix my wagon. It said at the bottom clear as day that he'd only get those carrots  # speaker: Grandpa
     -> DONE
 * {NuetralTermsRabbit} [I promised to help him out and he gave them to me]
-    Grandpa Piggy: (TODO: reaction) # speaker: Grandpa
+    Grandpa Piggy: Good that it worked, but I'd warn you not have any more dealings with him than you can help. He's an awfully shady character around here. # speaker: Grandpa
     -> DONE
 
 === grandpa_contract ===
-Grandpa Piggy: (TODO: reaction to the contract) # speaker: Grandpa
+    Grandpa Piggy: What contract? # speaker: Grandpa
+- (contract)
+* [You know what contract.]
+    Grandpa Piggy: Whatever he's been telling you, I can promise you it's a pack of lies. # speaker: Grandpa
+->contract
+* [I mean the deal you made with him to sell him carrots in return for him fixing your wagon.]
+    Grandpa Piggy: Oh, that contract! 
 -> DONE
 
 === grandpa_idle ===
@@ -248,9 +261,10 @@ Rabbit: Greetings, Frog. What brings your business here? # speaker: Rabbit
         Player: I believe you, the problem is that I can't verify that. Where is the contract? # speaker: Player
         Rabbit: I don't know! I think he kept it. # speaker: Rabbit
         Player: Okay, I'll ask him about it. Take care. # speaker: Player
-        Rabbit: Tell me what he says! # speaker: Rabbit
+        Rabbit: Tell me what he says! # quest: rabbit_contract # speaker: Rabbit
         ~ GoodTermsRabbit = true
         ~ Contract = true
+        ~ rabbit_quest_accepted = true
         -> DONE
     * * [Don't believe Rabbit]
         Player: Listen, I just can't get behind that. Even if you are telling the truth, I would rather he just get his carrots back and you guys ignore eachother. # speaker: Player
