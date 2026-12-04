@@ -2,19 +2,27 @@
 
 [ext_resource type="PackedScene" uid="uid://bbdarh4ao4lf8" path="res://scenes/characters/player_character.tscn" id="1_ngxpg"]
 [ext_resource type="PackedScene" uid="uid://dgjduxp5wgooe" path="res://assets/art/Tilemaps/Forest.tscn" id="2_mk31d"]
+[ext_resource type="PackedScene" uid="uid://ufldavpw5g0t" path="res://scenes/characters/npc_1.tscn" id="3_u0b8w"]
+[ext_resource type="PackedScene" uid="uid://fl7st6i3hin4" path="res://scenes/characters/npc_2.tscn" id="5_7yo45"]
+[ext_resource type="Texture2D" uid="uid://d1rivvlwo5bjn" path="res://assets/art/sprites/AppleTree.png" id="5_pfyi3"]
 [ext_resource type="PackedScene" uid="uid://7crckt4mcknp" path="res://scenes/characters/npc_0.tscn" id="6_3ijqg"]
 [ext_resource type="PackedScene" uid="uid://brtfdeeglmijt" path="res://scenes/ui/DialogueScrollBox.tscn" id="6_32pff"]
 [ext_resource type="PackedScene" uid="uid://dhpsnoy3sryjx" path="res://scenes/Items/flower_0.tscn" id="6_214bh"]
 [ext_resource type="PackedScene" uid="uid://bfx17ag03b4r7" path="res://scenes/ui/FlyHungerBar.tscn" id="6_dnftk"]
 [ext_resource type="Script" uid="uid://bfm4jj0btuheo" path="res://scripts/dialogueManager.gd" id="7_32pff"]
-[ext_resource type="PackedScene" uid="uid://c222m6dbnjsie" path="res://scenes/Items/sheers.tscn" id="7_dnftk"]
+[ext_resource type="PackedScene" uid="uid://c222m6dbnjsie" path="res://scenes/Items/gemBag.tscn" id="7_dnftk"]
 [ext_resource type="Script" uid="uid://cysey7gdtxeff" path="res://scripts/skillCheckManager.gd" id="8_3ijqg"]
+[ext_resource type="Script" uid="uid://b817bd38b4kjo" path="res://writing/ink_dialogue_manager.gd" id="9_qd7ug"]
+[ext_resource type="Script" uid="uid://eop8wk11brc2" path="res://addons/inkgd/ink_player.gd" id="10_dt23x"]
 [ext_resource type="PackedScene" uid="uid://cx12jlngqg8e1" path="res://scenes/Items/fly.tscn" id="10_fpd5e"]
+[ext_resource type="Texture2D" uid="uid://duf5b76tbekry" path="res://assets/art/sprites/farmhouse.png" id="11_pfyi3"]
 [ext_resource type="Shader" uid="uid://d11lkdsbrqmy6" path="res://scenes/levels/MainLevel.gdshader" id="11_qb1ua"]
-[ext_resource type="Texture2D" uid="uid://c2v5aorduu02o" path="res://assets/art/sprites/TV.png" id="11_xw3i5"]
 [ext_resource type="Script" uid="uid://dtjfgsnlrmliv" path="res://scripts/filter.gd" id="12_1x1s3"]
+[ext_resource type="Texture2D" uid="uid://caqk5r2pxe5vd" path="res://assets/art/sprites/well.png" id="12_pqxyo"]
+[ext_resource type="Resource" uid="uid://dkms40ys367iu" path="res://writing/tempInk.ink.json" id="12_sqrxc"]
 [ext_resource type="PackedScene" uid="uid://cc32ueq3ht6g5" path="res://scenes/ui/miniMap.tscn" id="14_qd7ug"]
 [ext_resource type="PackedScene" uid="uid://6snwrejtmlib" path="res://scenes/ui/QuestMenu.tscn" id="14_viy5o"]
+[ext_resource type="Texture2D" uid="uid://cvi8165y3tm2k" path="res://assets/art/sprites/Plum_tree.png" id="21_hfayo"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ri2x3"]
 shader = ExtResource("11_qb1ua")
@@ -45,20 +53,53 @@ z_index = 1
 position = Vector2(437, 300)
 scale = Vector2(1.5, 1.5)
 
-[node name="Npc0" parent="." unique_id=2014059936 instance=ExtResource("6_3ijqg")]
-position = Vector2(433, 185)
-scale = Vector2(1.5, 1.5)
+[node name="Piggy" parent="." unique_id=1428438070 instance=ExtResource("3_u0b8w")]
+position = Vector2(471.00006, 112.00003)
+scale = Vector2(2.5, 2.5)
+dialogue_knot = "piggy"
+quest_id = "piggieQuest"
+required_item = "Gems"
 
-[node name="Flower0" parent="." unique_id=1809817678 instance=ExtResource("6_214bh")]
+[node name="Grandpa" parent="." unique_id=1134941551 groups=["minimap_npc"] instance=ExtResource("6_3ijqg")]
+position = Vector2(83, 572)
+scale = Vector2(2.5, 2.5)
+dialogue_knot = "grandpa"
+required_item = "Gems"
+
+[node name="AppleTree" type="Sprite2D" parent="." unique_id=1464896848]
+position = Vector2(-2, -158)
+texture = ExtResource("5_pfyi3")
+
+[node name="PlumTree" type="Sprite2D" parent="." unique_id=2118239363]
+position = Vector2(135, -180)
+texture = ExtResource("21_hfayo")
+
+[node name="Rabbit" parent="." unique_id=1226768825 instance=ExtResource("5_7yo45")]
+position = Vector2(67, -132)
+scale = Vector2(1.7064183, 1.6595985)
+dialogue_knot = "rabbit"
+
+[node name="Flower0" parent="." unique_id=1809817678 groups=["minimap_item"] instance=ExtResource("6_214bh")]
 position = Vector2(122, 104)
 
-[node name="Sheers" parent="." unique_id=757987813 instance=ExtResource("7_dnftk")]
-position = Vector2(276.5, -32.75)
-scale = Vector2(0.117999986, 0.105000004)
+[node name="BagOfGems" parent="." unique_id=757987813 groups=["minimap_item"] instance=ExtResource("7_dnftk")]
+position = Vector2(646, 725)
+scale = Vector2(1.4496257, 1.4275)
+dialogue_knot = "gems"
+item_name = "Gems"
 
-[node name="fly" parent="." unique_id=643904549 instance=ExtResource("10_fpd5e")]
+[node name="fly" parent="." unique_id=643904549 groups=["minimap_item"] instance=ExtResource("10_fpd5e")]
 position = Vector2(229.15, 338.8)
 scale = Vector2(0.8031249, 0.9875)
+
+[node name="Barn" type="Sprite2D" parent="." unique_id=600947306]
+position = Vector2(545, 662)
+scale = Vector2(0.99999994, 1)
+texture = ExtResource("11_pfyi3")
+
+[node name="Well" type="Sprite2D" parent="." unique_id=238715202]
+position = Vector2(527, -78)
+texture = ExtResource("12_pqxyo")
 
 [node name="SkillCheckManager" type="Node" parent="." unique_id=805111120]
 script = ExtResource("8_3ijqg")
@@ -66,18 +107,27 @@ script = ExtResource("8_3ijqg")
 [node name="DialogueManager" type="Node" parent="." unique_id=1963797657]
 script = ExtResource("7_32pff")
 
+[node name="INKDialogueManager" type="Node" parent="." unique_id=1818420160 groups=["ink_manager"]]
+script = ExtResource("9_qd7ug")
+story_path = "uid://dkms40ys367iu"
+
+[node name="InkPlayer" type="Node" parent="INKDialogueManager" unique_id=507403460]
+script = ExtResource("10_dt23x")
+ink_file = ExtResource("12_sqrxc")
+metadata/_custom_type_script = "uid://eop8wk11brc2"
+
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1929615817]
 
-[node name="DialogueScrollBox" parent="CanvasLayer" unique_id=1993323280 instance=ExtResource("6_32pff")]
+[node name="DialogueScrollBox" parent="CanvasLayer" unique_id=1993323280 groups=["dialogue_box"] instance=ExtResource("6_32pff")]
 anchors_preset = -1
 anchor_left = 0.082
 anchor_top = 0.13700001
-anchor_right = 0.72900003
-anchor_bottom = 0.873
+anchor_right = 0.87000006
+anchor_bottom = 0.92200005
 offset_left = -35.440002
-offset_top = -32.960007
-offset_right = 34.319946
-offset_bottom = 38.159973
+offset_top = -159.96
+offset_right = 255.59985
+offset_bottom = 36.23993
 
 [node name="FlyHungerBar" parent="CanvasLayer" unique_id=1936189282 instance=ExtResource("6_dnftk")]
 anchor_left = 0.089
@@ -90,27 +140,20 @@ offset_right = -128.75601
 offset_bottom = -49.003998
 alignment = 1
 
-[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1708386273]
+[node name="QuestMenu" parent="." unique_id=968596364 instance=ExtResource("14_viy5o")]
+offset = Vector2(0, -55.815)
+transform = Transform2D(1, 0, 0, 1, 0, -55.815)
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=149157291]
+layer = 2
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer2" unique_id=1708386273]
 material = SubResource("ShaderMaterial_ri2x3")
 offset_right = 1920.0
 offset_bottom = 1080.0
 mouse_filter = 2
 script = ExtResource("12_1x1s3")
 
-[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=149157291]
-layer = 2
-visible = false
-
-[node name="Tv" type="Sprite2D" parent="CanvasLayer2" unique_id=1941447180]
-position = Vector2(958.49994, 538.25006)
-scale = Vector2(0.90028083, 0.9004166)
-texture = ExtResource("11_xw3i5")
-
 [node name="MiniMap" parent="CanvasLayer2" unique_id=186908797 instance=ExtResource("14_qd7ug")]
-
-[node name="QuestMenu" parent="." unique_id=968596364 instance=ExtResource("14_viy5o")]
-offset = Vector2(0, 125)
-scale = Vector2(0.8, 0.8)
-transform = Transform2D(0.8, 0, 0, 0.8, 0, 125)
 
 [editable path="CanvasLayer/DialogueScrollBox"]

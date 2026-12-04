@@ -6,3 +6,4 @@ extends Resource
 @export_multiline var description: String
 @export var objectives: Array[String]
 @export var completed: bool = false
+@export var image_path: String

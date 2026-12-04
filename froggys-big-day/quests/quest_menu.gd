@@ -1,13 +1,14 @@
 extends CanvasLayer
 
 @onready var panel: Control = $Panel
-@onready var quest_list: ItemList = $Panel/MarginContainer/VBoxContainer/HSplitContainer/MainQuests/QuestList
+@onready var quest_list: ItemList = $Panel/TextureRect/MarginContainer/VBoxContainer/HSplitContainer/MainMarginContainer/MainVBoxContainer/MainQuests/QuestList
 @onready var close_button: TextureButton = $Panel/CloseButton
 
+
 # New: details panel references
-@onready var quest_name_label: Label = $Panel/MarginContainer/VBoxContainer/HSplitContainer/MainQuests/QuestDetails/QuestName
-@onready var description_label: RichTextLabel = $Panel/MarginContainer/VBoxContainer/HSplitContainer/MainQuests/QuestDetails/Description
-@onready var objectives_box: VBoxContainer = $Panel/MarginContainer/VBoxContainer/HSplitContainer/MainQuests/QuestDetails/Objectives
+@onready var quest_name_label: Label = $Panel/TextureRect/MarginContainer/VBoxContainer/HSplitContainer/MainMarginContainer/MainVBoxContainer/MainQuests/Button/QuestDetails/QuestName
+@onready var description_label: RichTextLabel = $Panel/TextureRect/MarginContainer/VBoxContainer/HSplitContainer/MainMarginContainer/MainVBoxContainer/MainQuests/Button/QuestDetails/Description
+@onready var objectives_box: VBoxContainer = $Panel/TextureRect/MarginContainer/VBoxContainer/HSplitContainer/MainMarginContainer/MainVBoxContainer/MainQuests/Button/QuestDetails/Objectives
 
 func _ready() -> void:
 	#Keep working while the game is paused
@@ -15,6 +16,17 @@ func _ready() -> void:
 	panel.hide()
 	close_button.pressed.connect(close_menu)
 	quest_list.item_selected.connect(_on_quest_selected)
+
+	# Make the description visible and sized properly
+	description_label.fit_content = true
+	description_label.scroll_active = false
+	description_label.custom_minimum_size = Vector2(0, 60)
+
+	var desc_font = FontVariation.new()
+	desc_font.base_font = load("res://assets/fonts/PixelifySans-VariableFont_wght.ttf")
+	description_label.add_theme_font_override("normal_font", desc_font)
+	description_label.add_theme_font_size_override("normal_font_size", 24)
+	description_label.add_theme_color_override("default_color", Color(0.25, 0.15, 0.05)) # dark brown
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("toggle_quest_menu"):
@@ -45,7 +57,8 @@ func close_menu() -> void:
 func refresh_quest_list() -> void:
 	quest_list.clear()
 	for quest in QuestManager.active_quests:
-		var index := quest_list.add_item(quest.title)
+		var image = load(quest.image_path)
+		var index := quest_list.add_item(quest.title, image)
 		quest_list.set_item_metadata(index, quest)
 	clear_details()
 		

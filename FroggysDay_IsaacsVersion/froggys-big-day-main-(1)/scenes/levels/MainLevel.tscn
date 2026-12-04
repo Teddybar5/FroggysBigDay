@@ -66,13 +66,6 @@ script = ExtResource("8_3ijqg")
 [node name="DialogueManager" type="Node" parent="." unique_id=1963797657]
 script = ExtResource("7_32pff")
 
-[node name="QuestMenu" parent="." unique_id=968596364 instance=ExtResource("14_viy5o")]
-layer = 0
-visible = false
-offset = Vector2(65, 50)
-scale = Vector2(0.9, 0.9)
-transform = Transform2D(0.9, 0, 0, 0.9, 65, 50)
-
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1929615817]
 
 [node name="DialogueScrollBox" parent="CanvasLayer" unique_id=1993323280 instance=ExtResource("6_32pff")]
@@ -114,5 +107,12 @@ scale = Vector2(0.90028083, 0.9004166)
 texture = ExtResource("11_xw3i5")
 
 [node name="MiniMap" parent="CanvasLayer2" unique_id=186908797 instance=ExtResource("14_qd7ug")]
+
+[node name="QuestMenu" parent="." unique_id=968596364 instance=ExtResource("14_viy5o")]
+layer = 0
+visible = false
+offset = Vector2(65, 50)
+scale = Vector2(0.9, 0.9)
+transform = Transform2D(0.9, 0, 0, 0.9, 65, 50)
 
 [editable path="CanvasLayer/DialogueScrollBox"]

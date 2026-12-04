@@ -1,10 +1,36 @@
 [gd_scene format=3 uid="uid://6snwrejtmlib"]
 
 [ext_resource type="Script" uid="uid://dfdd0oiyaiox3" path="res://quests/quest_menu.gd" id="1_ctxka"]
-[ext_resource type="Texture2D" uid="uid://c5h84tr0hkw3t" path="res://assets/art/UI/Menu_Background.png" id="2_e33ki"]
+[ext_resource type="Texture2D" uid="uid://qwba1pna5nl4" path="res://assets/art/UI/Menu_BackgroundRemap.png" id="2_1t277"]
+[ext_resource type="Shader" uid="uid://dp1udvroex8a1" path="res://scenes/ui/QuestMenuBlur.gdshader" id="2_r4mvs"]
 [ext_resource type="FontFile" uid="uid://dxqntrflqsbdy" path="res://assets/fonts/Jacquard24-Regular.ttf" id="3_e33ki"]
 [ext_resource type="FontFile" uid="uid://sob56d3ryv55" path="res://assets/fonts/PixelifySans-VariableFont_wght.ttf" id="4_1t277"]
 [ext_resource type="Texture2D" uid="uid://cn3fpwu5bbc1v" path="res://assets/art/UI/Close_Button.png" id="4_e33ki"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_r4mvs"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_r4mvs"]
+shader = ExtResource("2_r4mvs")
+shader_parameter/blur_amount = 1.5
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1t277"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1t277"]
+bg_color = Color(0.8662875, 0.8005609, 0.6940401, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.7565601, 0.671673, 0.5254814, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+shadow_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1t277"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_r4mvs"]
 
 [node name="QuestMenu" type="CanvasLayer" unique_id=968596364]
 script = ExtResource("1_ctxka")
@@ -15,8 +41,29 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_r4mvs")
 
-[node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=1771747378]
+[node name="ColorRect" type="ColorRect" parent="Panel" unique_id=567172656]
+material = SubResource("ShaderMaterial_r4mvs")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="Panel" unique_id=1060019072]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_1t277")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/TextureRect" unique_id=1771747378]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -24,100 +71,198 @@ anchor_bottom = 1.0
 offset_bottom = -5.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/margin_left = 151
+theme_override_constants/margin_top = 154
+theme_override_constants/margin_right = 157
+theme_override_constants/margin_bottom = 138
 
-[node name="TextureRect" type="TextureRect" parent="Panel/MarginContainer" unique_id=1060019072]
-layout_mode = 2
-texture = ExtResource("2_e33ki")
-
-[node name="VBoxContainer" type="VBoxContainer" parent="Panel/MarginContainer" unique_id=778665334]
-layout_mode = 2
-
-[node name="Panel" type="Panel" parent="Panel/MarginContainer/VBoxContainer" unique_id=2119499061]
-custom_minimum_size = Vector2(0, 100)
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/TextureRect/MarginContainer" unique_id=778665334]
 layout_mode = 2
 
-[node name="Title" type="Label" parent="Panel/MarginContainer/VBoxContainer" unique_id=2054895107]
+[node name="HSplitContainer" type="HSplitContainer" parent="Panel/TextureRect/MarginContainer/VBoxContainer" unique_id=429753673]
 layout_mode = 2
-size_flags_vertical = 1
+split_offsets = PackedInt32Array(831)
+split_offset = 831
+
+[node name="MainMarginContainer" type="MarginContainer" parent="Panel/TextureRect/MarginContainer/VBoxContainer/HSplitContainer" unique_id=1287003723]
+custom_maximum_size = Vector2(796.555, 700)
+layout_mode = 2
+theme_override_constants/margin_left = 34
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 44
+
+[node name="MainVBoxContainer" type="VBoxContainer" parent="Panel/TextureRect/MarginContainer/VBoxContainer/HSplitContainer/MainMarginContainer" unique_id=1339413998]
+layout_mode = 2
+
+[node name="MainQuestTitle" type="Label" parent="Panel/TextureRect/MarginContainer/VBoxContainer/HSplitContainer/MainMarginContainer/MainVBoxContainer" unique_id=2054895107]
+layout_mode = 2
 size_flags_stretch_ratio = 2.01
 offset_transform_enabled = true
-offset_transform_position = Vector2(0, 55)
 theme_override_colors/font_color = Color(0.22745098, 0.36862746, 0.20392157, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/paragraph_spacing = 0
+theme_override_constants/shadow_offset_x = -3
+theme_override_constants/shadow_offset_y = 3
 theme_override_fonts/font = ExtResource("3_e33ki")
-theme_override_font_sizes/font_size = 75
-text = "Main Quests                             Side Quests"
+theme_override_font_sizes/font_size = 111
+theme_override_styles/normal = SubResource("StyleBoxTexture_1t277")
+text = "Main Quests"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="HSplitContainer" type="HSplitContainer" parent="Panel/MarginContainer/VBoxContainer" unique_id=429753673]
+[node name="MainQuests" type="HSplitContainer" parent="Panel/TextureRect/MarginContainer/VBoxContainer/HSplitContainer/MainMarginContainer/MainVBoxContainer" unique_id=521702683]
 layout_mode = 2
-split_offsets = PackedInt32Array(1695)
-split_offset = 1695
-
-[node name="MainQuests" type="HSplitContainer" parent="Panel/MarginContainer/VBoxContainer/HSplitContainer" unique_id=521702683]
-layout_mode = 2
-offset_transform_enabled = true
 offset_transform_position = Vector2(180, 55)
-split_offsets = PackedInt32Array(0, 0)
+split_offsets = PackedInt32Array(96)
+dragging_enabled = false
+split_offset = 96
+metadata/_edit_use_anchors_ = true
 
-[node name="QuestList" type="ItemList" parent="Panel/MarginContainer/VBoxContainer/HSplitContainer/MainQuests" unique_id=1498017196]
-custom_minimum_size = Vector2(200, 200)
+[node name="QuestList" type="ItemList" parent="Panel/TextureRect/MarginContainer/VBoxContainer/HSplitContainer/MainMarginContainer/MainVBoxContainer/MainQuests" unique_id=1498017196]
+custom_minimum_size = Vector2(200, 800)
+custom_maximum_size = Vector2(200, 800)
 layout_mode = 2
-offset_transform_enabled = true
+size_flags_horizontal = 2
+size_flags_vertical = 0
 theme_override_colors/font_color = Color(0.22745098, 0.36862746, 0.20392157, 1)
 theme_override_colors/font_hovered_color = Color(0.22745098, 0.36862746, 0.20392157, 1)
 theme_override_colors/font_hovered_selected_color = Color(0.22745098, 0.36862746, 0.20392157, 1)
 theme_override_colors/font_selected_color = Color(0.22745098, 0.36862746, 0.20392157, 1)
 theme_override_fonts/font = ExtResource("3_e33ki")
 theme_override_font_sizes/font_size = 30
+theme_override_styles/panel = SubResource("StyleBoxFlat_1t277")
 
-[node name="QuestDetails" type="VBoxContainer" parent="Panel/MarginContainer/VBoxContainer/HSplitContainer/MainQuests" unique_id=1536066092]
+[node name="Button" type="Button" parent="Panel/TextureRect/MarginContainer/VBoxContainer/HSplitContainer/MainMarginContainer/MainVBoxContainer/MainQuests" unique_id=249096353]
 layout_mode = 2
-offset_transform_enabled = true
+size_flags_horizontal = 3
+theme_override_styles/normal = SubResource("StyleBoxEmpty_1t277")
+theme_override_styles/hover = SubResource("StyleBoxTexture_r4mvs")
 
-[node name="QuestName" type="Label" parent="Panel/MarginContainer/VBoxContainer/HSplitContainer/MainQuests/QuestDetails" unique_id=1442562515]
+[node name="QuestDetails" type="VBoxContainer" parent="Panel/TextureRect/MarginContainer/VBoxContainer/HSplitContainer/MainMarginContainer/MainVBoxContainer/MainQuests/Button" unique_id=1536066092]
+custom_maximum_size = Vector2(515, -1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 6
+
+[node name="QuestName" type="Label" parent="Panel/TextureRect/MarginContainer/VBoxContainer/HSplitContainer/MainMarginContainer/MainVBoxContainer/MainQuests/Button/QuestDetails" unique_id=1442562515]
 layout_mode = 2
+size_flags_horizontal = 0
 theme_override_colors/font_color = Color(0.42304105, 0.6378966, 0.28210196, 1)
 theme_override_fonts/font = ExtResource("4_1t277")
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 50
+text = "the lost gems"
 
-[node name="Description" type="RichTextLabel" parent="Panel/MarginContainer/VBoxContainer/HSplitContainer/MainQuests/QuestDetails" unique_id=2064976264]
+[node name="Description" type="RichTextLabel" parent="Panel/TextureRect/MarginContainer/VBoxContainer/HSplitContainer/MainMarginContainer/MainVBoxContainer/MainQuests/Button/QuestDetails" unique_id=2064976264]
 layout_mode = 2
+size_flags_horizontal = 0
 theme_override_colors/default_color = Color(0.42352942, 0.6392157, 0.28235295, 1)
 theme_override_fonts/normal_font = ExtResource("4_1t277")
-theme_override_font_sizes/normal_font_size = 24
+theme_override_font_sizes/normal_font_size = 30
+text = "sdaffffffffffffffddfffffffffffffffffffffffffffffffffffffffffffffffff"
+fit_content = true
 
-[node name="Objectives" type="VBoxContainer" parent="Panel/MarginContainer/VBoxContainer/HSplitContainer/MainQuests/QuestDetails" unique_id=1757423066]
+[node name="Objectives" type="VBoxContainer" parent="Panel/TextureRect/MarginContainer/VBoxContainer/HSplitContainer/MainMarginContainer/MainVBoxContainer/MainQuests/Button/QuestDetails" unique_id=1757423066]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="SideMarginContainer" type="MarginContainer" parent="Panel/TextureRect/MarginContainer/VBoxContainer/HSplitContainer" unique_id=743066212]
+custom_maximum_size = Vector2(796.555, 700)
+layout_mode = 2
+theme_override_constants/margin_left = 54
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 22
+
+[node name="MainVBoxContainer" type="VBoxContainer" parent="Panel/TextureRect/MarginContainer/VBoxContainer/HSplitContainer/SideMarginContainer" unique_id=790619369]
 layout_mode = 2
 
-[node name="SideQuests" type="HSplitContainer" parent="Panel/MarginContainer/VBoxContainer/HSplitContainer/MainQuests" unique_id=548376011]
+[node name="MainQuestTitle" type="Label" parent="Panel/TextureRect/MarginContainer/VBoxContainer/HSplitContainer/SideMarginContainer/MainVBoxContainer" unique_id=1066130280]
 layout_mode = 2
+size_flags_stretch_ratio = 2.01
 offset_transform_enabled = true
-offset_transform_position = Vector2(600, 0)
+theme_override_colors/font_color = Color(0.22745098, 0.36862746, 0.20392157, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/paragraph_spacing = 0
+theme_override_constants/shadow_offset_x = -3
+theme_override_constants/shadow_offset_y = 3
+theme_override_fonts/font = ExtResource("3_e33ki")
+theme_override_font_sizes/font_size = 111
+theme_override_styles/normal = SubResource("StyleBoxTexture_1t277")
+text = "Side Quests"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="QuestList" type="ItemList" parent="Panel/MarginContainer/VBoxContainer/HSplitContainer/MainQuests/SideQuests" unique_id=56387]
-custom_minimum_size = Vector2(200, 200)
+[node name="MainQuests" type="HSplitContainer" parent="Panel/TextureRect/MarginContainer/VBoxContainer/HSplitContainer/SideMarginContainer/MainVBoxContainer" unique_id=1511653248]
 layout_mode = 2
-offset_transform_position = Vector2(170, 55)
+offset_transform_position = Vector2(180, 55)
+split_offsets = PackedInt32Array(96)
+dragging_enabled = false
+split_offset = 96
+metadata/_edit_use_anchors_ = true
 
-[node name="QuestDetails" type="VBoxContainer" parent="Panel/MarginContainer/VBoxContainer/HSplitContainer/MainQuests/SideQuests" unique_id=1345611130]
+[node name="Button" type="Button" parent="Panel/TextureRect/MarginContainer/VBoxContainer/HSplitContainer/SideMarginContainer/MainVBoxContainer/MainQuests" unique_id=1329717806]
 layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/normal = SubResource("StyleBoxEmpty_1t277")
+theme_override_styles/hover = SubResource("StyleBoxTexture_r4mvs")
 
-[node name="QuestName" type="Label" parent="Panel/MarginContainer/VBoxContainer/HSplitContainer/MainQuests/SideQuests/QuestDetails" unique_id=882380706]
-layout_mode = 2
+[node name="QuestDetails" type="VBoxContainer" parent="Panel/TextureRect/MarginContainer/VBoxContainer/HSplitContainer/SideMarginContainer/MainVBoxContainer/MainQuests/Button" unique_id=1257856248]
+custom_maximum_size = Vector2(515, -1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 6
 
-[node name="Description" type="RichTextLabel" parent="Panel/MarginContainer/VBoxContainer/HSplitContainer/MainQuests/SideQuests/QuestDetails" unique_id=217842462]
+[node name="QuestName" type="Label" parent="Panel/TextureRect/MarginContainer/VBoxContainer/HSplitContainer/SideMarginContainer/MainVBoxContainer/MainQuests/Button/QuestDetails" unique_id=434140315]
 layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(0.42304105, 0.6378966, 0.28210196, 1)
+theme_override_fonts/font = ExtResource("4_1t277")
+theme_override_font_sizes/font_size = 50
+text = "Some Side Quest"
 
-[node name="Objectives" type="VBoxContainer" parent="Panel/MarginContainer/VBoxContainer/HSplitContainer/MainQuests/SideQuests/QuestDetails" unique_id=951311502]
+[node name="Description" type="RichTextLabel" parent="Panel/TextureRect/MarginContainer/VBoxContainer/HSplitContainer/SideMarginContainer/MainVBoxContainer/MainQuests/Button/QuestDetails" unique_id=31031504]
 layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/default_color = Color(0.42352942, 0.6392157, 0.28235295, 1)
+theme_override_fonts/normal_font = ExtResource("4_1t277")
+theme_override_font_sizes/normal_font_size = 30
+text = "Doing something"
+fit_content = true
+
+[node name="Objectives" type="VBoxContainer" parent="Panel/TextureRect/MarginContainer/VBoxContainer/HSplitContainer/SideMarginContainer/MainVBoxContainer/MainQuests/Button/QuestDetails" unique_id=1624605144]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="QuestList" type="ItemList" parent="Panel/TextureRect/MarginContainer/VBoxContainer/HSplitContainer/SideMarginContainer/MainVBoxContainer/MainQuests" unique_id=396380503]
+custom_minimum_size = Vector2(200, 800)
+custom_maximum_size = Vector2(200, 800)
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0.22745098, 0.36862746, 0.20392157, 1)
+theme_override_colors/font_hovered_color = Color(0.22745098, 0.36862746, 0.20392157, 1)
+theme_override_colors/font_hovered_selected_color = Color(0.22745098, 0.36862746, 0.20392157, 1)
+theme_override_colors/font_selected_color = Color(0.22745098, 0.36862746, 0.20392157, 1)
+theme_override_fonts/font = ExtResource("3_e33ki")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/panel = SubResource("StyleBoxFlat_1t277")
 
 [node name="CloseButton" type="TextureButton" parent="Panel" unique_id=1471758134]
 layout_mode = 0
 offset_left = 735.0
-offset_top = 973.0
+offset_top = 978.0
 offset_right = 1183.0
-offset_bottom = 1101.0
+offset_bottom = 1106.0
 texture_normal = ExtResource("4_e33ki")
+stretch_mode = 0
 
 [connection signal="pressed" from="Panel/CloseButton" to="." method="_on_close_button_pressed"]

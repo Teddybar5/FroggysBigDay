@@ -82,7 +82,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"Close",
-"speed": 18.0
+"speed": 20.0
 }, {
 "frames": [],
 "loop": 1,
@@ -134,15 +134,26 @@ animations = [{
 }],
 "loop": 0,
 "name": &"Open",
-"speed": 18.0
+"speed": 20.0
 }, {
 "frames": [],
 "loop": 1,
 "name": &"SideSwitch",
 "speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("31_juduj")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
 }]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ekeme"]
+
+[sub_resource type="FontVariation" id="FontVariation_ekeme"]
+base_font = ExtResource("2_h75dq")
 
 [sub_resource type="FontVariation" id="FontVariation_it6cy"]
 base_font = ExtResource("2_p7262")
@@ -207,13 +218,6 @@ expand_margin_top = 10.0
 expand_margin_right = 20.0
 expand_margin_bottom = 10.0
 
-[sub_resource type="Theme" id="Theme_p7262"]
-default_font = ExtResource("2_h75dq")
-default_font_size = 38
-
-[sub_resource type="FontVariation" id="FontVariation_ekeme"]
-base_font = ExtResource("2_h75dq")
-
 [node name="QuestMenu" type="CanvasLayer" unique_id=968596364]
 script = ExtResource("1_ctxka")
 
@@ -233,7 +237,6 @@ metadata/_edit_use_anchors_ = true
 position = Vector2(982, 533)
 scale = Vector2(1.7669344, 1.8802085)
 sprite_frames = SubResource("SpriteFrames_lpkyb")
-animation = &"Close"
 
 [node name="BackgroundContainer" type="PanelContainer" parent="." unique_id=309232799]
 custom_minimum_size = Vector2(1080, 720)
@@ -252,19 +255,61 @@ theme_override_styles/panel = SubResource("StyleBoxEmpty_ekeme")
 
 [node name="MarginContainer" type="MarginContainer" parent="BackgroundContainer" unique_id=1771747378]
 layout_mode = 2
-theme_override_constants/margin_left = 65
-theme_override_constants/margin_top = 65
-theme_override_constants/margin_right = -136
-theme_override_constants/margin_bottom = 65
+theme_override_constants/margin_left = 93
+theme_override_constants/margin_top = 163
+theme_override_constants/margin_right = 44
+theme_override_constants/margin_bottom = 167
 
 [node name="HBoxContainer" type="HBoxContainer" parent="BackgroundContainer/MarginContainer" unique_id=1707074181]
 layout_mode = 2
-size_flags_stretch_ratio = 3.03
+theme_override_constants/separation = -4
+
+[node name="LeftHBoxContainer" type="HBoxContainer" parent="BackgroundContainer/MarginContainer/HBoxContainer" unique_id=61165591]
+custom_minimum_size = Vector2(1000, 0)
+custom_maximum_size = Vector2(155.75, 128.075)
+propagate_maximum_size = false
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(-7.4, 75.75)
+offset_transform_rotation = 1.5707964
+offset_transform_visual_only = false
+theme_override_constants/separation = -51
+
+[node name="Main" type="TextureButton" parent="BackgroundContainer/MarginContainer/HBoxContainer/LeftHBoxContainer" unique_id=866115432]
+custom_minimum_size = Vector2(166.17, 91.585)
+layout_mode = 2
+texture_normal = ExtResource("31_3e1qq")
+texture_hover = ExtResource("32_dy34p")
+stretch_mode = 0
+flip_v = true
+
+[node name="Label" type="Label" parent="BackgroundContainer/MarginContainer/HBoxContainer/LeftHBoxContainer/Main" unique_id=1426855721]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 32.545013
+offset_top = 23.26001
+offset_right = 97.54501
+offset_bottom = 61.26001
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 3.1415927
+theme_override_colors/font_color = Color(0.8187391, 0.7867961, 0.6401849, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_fonts/font = SubResource("FontVariation_ekeme")
+theme_override_font_sizes/font_size = 37
+text = "Main"
 
 [node name="MainQuest" type="VBoxContainer" parent="BackgroundContainer/MarginContainer/HBoxContainer" unique_id=778665334]
-visible = false
 z_index = 1
-custom_minimum_size = Vector2(1250, 0)
+custom_minimum_size = Vector2(1283.36, 0)
 layout_mode = 2
 size_flags_vertical = 4
 
@@ -272,14 +317,13 @@ size_flags_vertical = 4
 custom_minimum_size = Vector2(0, 875)
 layout_mode = 2
 theme = SubResource("Theme_yvbvk")
-theme_override_constants/h_separation = 150
+theme_override_constants/h_separation = 193
 theme_override_constants/v_separation = 47
 
 [node name="Title" type="Label" parent="BackgroundContainer/MarginContainer/HBoxContainer/MainQuest/vflowcontainer" unique_id=2054895107]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 0
+size_flags_horizontal = 8
 offset_transform_enabled = true
 theme_override_colors/font_color = Color(0.95645005, 0.8382387, 0.5036742, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
@@ -541,7 +585,7 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_mf5h0")
 [node name="SideQuest" type="VBoxContainer" parent="BackgroundContainer/MarginContainer/HBoxContainer" unique_id=934927339]
 visible = false
 z_index = 1
-custom_minimum_size = Vector2(1250, 0)
+custom_minimum_size = Vector2(1283.2, 0)
 layout_mode = 2
 size_flags_vertical = 4
 
@@ -670,43 +714,37 @@ layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxTexture_d861f")
 theme_override_styles/hover = SubResource("StyleBoxFlat_mf5h0")
 
-[node name="Side Tab" type="VBoxContainer" parent="BackgroundContainer/MarginContainer/HBoxContainer" unique_id=661386697]
-visible = false
-custom_minimum_size = Vector2(-0.105, 21.86)
-layout_mode = 2
-offset_transform_enabled = true
-offset_transform_position = Vector2(-392.24, -315.045)
-offset_transform_rotation = 1.5707964
-offset_transform_visual_only = false
-theme = SubResource("Theme_p7262")
-theme_override_constants/separation = 30
-
-[node name="HBoxContainer" type="HBoxContainer" parent="BackgroundContainer/MarginContainer/HBoxContainer/Side Tab" unique_id=1710517216]
+[node name="RightHBoxContainer" type="HBoxContainer" parent="BackgroundContainer/MarginContainer/HBoxContainer" unique_id=1710517216]
 custom_minimum_size = Vector2(1000, 0)
 custom_maximum_size = Vector2(155.75, -1)
 propagate_maximum_size = false
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
-theme_override_constants/separation = 14
+offset_transform_enabled = true
+offset_transform_position = Vector2(2.06, 82.525)
+offset_transform_rotation = 1.5707964
+offset_transform_visual_only = false
+theme_override_constants/separation = -54
 
-[node name="Main" type="TextureButton" parent="BackgroundContainer/MarginContainer/HBoxContainer/Side Tab/HBoxContainer" unique_id=2032612388]
+[node name="Main" type="TextureButton" parent="BackgroundContainer/MarginContainer/HBoxContainer/RightHBoxContainer" unique_id=2032612388]
+z_index = 2
 custom_minimum_size = Vector2(166.17, 91.585)
 layout_mode = 2
 texture_normal = ExtResource("31_3e1qq")
 texture_hover = ExtResource("32_dy34p")
 stretch_mode = 0
 
-[node name="Label" type="Label" parent="BackgroundContainer/MarginContainer/HBoxContainer/Side Tab/HBoxContainer/Main" unique_id=77089150]
+[node name="Label" type="Label" parent="BackgroundContainer/MarginContainer/HBoxContainer/RightHBoxContainer/Main" unique_id=77089150]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -20.0
+offset_left = -32.5
 offset_top = -19.5
-offset_right = 20.0
+offset_right = 32.5
 offset_bottom = 19.5
 grow_horizontal = 2
 grow_vertical = 2
@@ -718,14 +756,15 @@ theme_override_fonts/font = SubResource("FontVariation_ekeme")
 theme_override_font_sizes/font_size = 37
 text = "Main"
 
-[node name="Side" type="TextureButton" parent="BackgroundContainer/MarginContainer/HBoxContainer/Side Tab/HBoxContainer" unique_id=348763102]
+[node name="Side" type="TextureButton" parent="BackgroundContainer/MarginContainer/HBoxContainer/RightHBoxContainer" unique_id=348763102]
+z_index = 1
 custom_minimum_size = Vector2(166.17, 91.585)
 layout_mode = 2
 texture_normal = ExtResource("32_ev2dr")
 texture_hover = ExtResource("34_d861f")
 stretch_mode = 0
 
-[node name="Label2" type="Label" parent="BackgroundContainer/MarginContainer/HBoxContainer/Side Tab/HBoxContainer/Side" unique_id=1688938769]
+[node name="Label2" type="Label" parent="BackgroundContainer/MarginContainer/HBoxContainer/RightHBoxContainer/Side" unique_id=1688938769]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -746,14 +785,14 @@ theme_override_fonts/font = SubResource("FontVariation_ekeme")
 theme_override_font_sizes/font_size = 36
 text = "Side"
 
-[node name="CloseButton" type="TextureButton" parent="BackgroundContainer/MarginContainer/HBoxContainer/Side Tab/HBoxContainer" unique_id=1966598142]
+[node name="CloseButton" type="TextureButton" parent="BackgroundContainer/MarginContainer/HBoxContainer/RightHBoxContainer" unique_id=1966598142]
 custom_minimum_size = Vector2(166.17, 91.585)
 layout_mode = 2
 texture_normal = ExtResource("33_l5r6c")
 texture_hover = ExtResource("36_vjt2y")
 stretch_mode = 0
 
-[node name="Label2" type="Label" parent="BackgroundContainer/MarginContainer/HBoxContainer/Side Tab/HBoxContainer/CloseButton" unique_id=1715675176]
+[node name="Label2" type="Label" parent="BackgroundContainer/MarginContainer/HBoxContainer/RightHBoxContainer/CloseButton" unique_id=1715675176]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -774,6 +813,7 @@ theme_override_fonts/font = SubResource("FontVariation_ekeme")
 theme_override_font_sizes/font_size = 35
 text = "Close"
 
-[connection signal="pressed" from="BackgroundContainer/MarginContainer/HBoxContainer/Side Tab/HBoxContainer/Main" to="." method="_on_main_pressed"]
-[connection signal="pressed" from="BackgroundContainer/MarginContainer/HBoxContainer/Side Tab/HBoxContainer/Side" to="." method="_on_side_pressed"]
-[connection signal="pressed" from="BackgroundContainer/MarginContainer/HBoxContainer/Side Tab/HBoxContainer/CloseButton" to="." method="_on_close_button_pressed"]
+[connection signal="pressed" from="BackgroundContainer/MarginContainer/HBoxContainer/LeftHBoxContainer/Main" to="." method="_on_main_pressed"]
+[connection signal="pressed" from="BackgroundContainer/MarginContainer/HBoxContainer/RightHBoxContainer/Main" to="." method="_on_main_pressed"]
+[connection signal="pressed" from="BackgroundContainer/MarginContainer/HBoxContainer/RightHBoxContainer/Side" to="." method="_on_side_pressed"]
+[connection signal="pressed" from="BackgroundContainer/MarginContainer/HBoxContainer/RightHBoxContainer/CloseButton" to="." method="_on_close_button_pressed"]
