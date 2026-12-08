@@ -2,6 +2,7 @@ extends Node
 
 signal quests_changed
 signal quest_accepted(quest: Quest)
+signal quest_completed(quest: Quest)
 
 var all_quests: Dictionary = {}          # id -> Quest, everything in the game
 var active_quests: Array[Quest] = []     # quests the player currently has
@@ -39,6 +40,7 @@ func complete_quest(id: String) -> void:
 	quest.completed = true
 	active_quests.erase(quest)
 	quests_changed.emit()
+	quest_completed.emit(quest)   
 
 func is_active(id: String) -> bool:
 	var quest: Quest = all_quests.get(id)

@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://bfm4jj0btuheo" path="res://scripts/dialogueManager.gd" id="7_32pff"]
 [ext_resource type="PackedScene" uid="uid://c222m6dbnjsie" path="res://scenes/Items/gemBag.tscn" id="7_dnftk"]
 [ext_resource type="Script" uid="uid://cysey7gdtxeff" path="res://scripts/skillCheckManager.gd" id="8_3ijqg"]
+[ext_resource type="Texture2D" uid="uid://duf5b76tbekry" path="res://assets/art/sprites/farmhouse.png" id="8_7yo45"]
 [ext_resource type="Script" uid="uid://b817bd38b4kjo" path="res://writing/ink_dialogue_manager.gd" id="9_qd7ug"]
 [ext_resource type="Script" uid="uid://eop8wk11brc2" path="res://addons/inkgd/ink_player.gd" id="10_dt23x"]
 [ext_resource type="PackedScene" uid="uid://cx12jlngqg8e1" path="res://scenes/Items/fly.tscn" id="10_fpd5e"]
@@ -23,6 +24,7 @@
 [ext_resource type="PackedScene" uid="uid://cc32ueq3ht6g5" path="res://scenes/ui/miniMap.tscn" id="14_qd7ug"]
 [ext_resource type="PackedScene" uid="uid://6snwrejtmlib" path="res://scenes/ui/QuestMenu.tscn" id="14_viy5o"]
 [ext_resource type="Texture2D" uid="uid://cvi8165y3tm2k" path="res://assets/art/sprites/Plum_tree.png" id="21_hfayo"]
+[ext_resource type="Texture2D" uid="uid://caqk5r2pxe5vd" path="res://assets/art/sprites/well.png" id="22_evf6v"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ri2x3"]
 shader = ExtResource("11_qb1ua")
@@ -87,16 +89,6 @@ position = Vector2(646, 725)
 scale = Vector2(1.4496257, 1.4275)
 dialogue_knot = "gems"
 item_name = "Gems"
-[node name="Npc0" parent="." unique_id=2014059936 groups=["minimap_npc"] instance=ExtResource("6_3ijqg")]
-position = Vector2(433, 185)
-scale = Vector2(1.5, 1.5)
-
-[node name="Flower0" parent="." unique_id=1809817678 groups=["minimap_item"] instance=ExtResource("6_214bh")]
-position = Vector2(122, 104)
-
-[node name="Sheers" parent="." unique_id=757987813 groups=["minimap_item"] instance=ExtResource("7_dnftk")]
-position = Vector2(276.5, -32.75)
-scale = Vector2(0.117999986, 0.105000004)
 
 [node name="fly" parent="." unique_id=643904549 groups=["minimap_item"] instance=ExtResource("10_fpd5e")]
 position = Vector2(229.15, 338.8)
@@ -105,11 +97,11 @@ scale = Vector2(0.8031249, 0.9875)
 [node name="Barn" type="Sprite2D" parent="." unique_id=600947306]
 position = Vector2(545, 662)
 scale = Vector2(0.99999994, 1)
-texture = ExtResource("11_pfyi3")
+texture = ExtResource("8_7yo45")
 
 [node name="Well" type="Sprite2D" parent="." unique_id=238715202]
 position = Vector2(527, -78)
-texture = ExtResource("12_pqxyo")
+texture = ExtResource("22_evf6v")
 
 [node name="SkillCheckManager" type="Node" parent="." unique_id=805111120]
 script = ExtResource("8_3ijqg")
@@ -123,7 +115,7 @@ story_path = "uid://dkms40ys367iu"
 
 [node name="InkPlayer" type="Node" parent="INKDialogueManager" unique_id=507403460]
 script = ExtResource("10_dt23x")
-ink_file = ExtResource("12_sqrxc")
+ink_file = null
 metadata/_custom_type_script = "uid://eop8wk11brc2"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1929615817]
