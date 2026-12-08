@@ -7,8 +7,8 @@ class_name InkDialogueManager extends Node
 
 @export_file("*.json") var story_path: String = ""
 
-@onready var dialogue: RichTextLabel = $"../CanvasLayer/DialogueScrollBox/Panel/VBoxContainer/dialogue"
-@onready var player_choice: RichTextLabel = $"../CanvasLayer/DialogueScrollBox/Panel/VBoxContainer/playerChoice"
+@onready var dialogue: RichTextLabel = $"../CanvasLayer/DialogueScrollBox/Panel/MarginContainer/VBoxContainer/dialogue"
+@onready var player_choice: RichTextLabel = $"../CanvasLayer/DialogueScrollBox/Panel/MarginContainer/VBoxContainer/playerChoice"
 @onready var skill_check_manager: SkillCheckManager = $"../SkillCheckManager"
 @onready var player_character: Player = $"../PlayerCharacter"
 

@@ -82,8 +82,6 @@ func _input(event: InputEvent) -> void:
 
 
 func run_dialogue() -> void:
-	print("1. run_dialogue called, knot: ", dialogue_knot)
-	print("2. ink manager: ", ink_dialogue_manager)
 	if dialogue_knot.is_empty():
 		return
 
@@ -91,31 +89,18 @@ func run_dialogue() -> void:
 	dialogue_scroll_box.show()
 	player_character.can_move = false
 
-	print("3. starting dialogue")
 	await ink_dialogue_manager.start_dialogue(dialogue_knot, _build_ink_variables())
-	print("4. dialogue finished")
 
 	if not quest_id.is_empty():
 		await get_tree().create_timer(quest_delay).timeout
-		if _can_turn_in():
-			player_character.inventory.erase(required_item)  # remove this line to keep the item
-			QuestManager.complete_quest(quest_id)
-		else:
-			QuestManager.accept_quest(quest_id)
+		QuestManager.accept_quest(quest_id)
 
 	player_character.can_move = true
 	dialogue_scroll_box.hide()
 	is_talking = false
 
 
-func _can_turn_in() -> bool:
-	return (
-		not required_item.is_empty()
-		and QuestManager.is_active(quest_id)
-		and required_item in player_character.inventory
-	)
-
-#Override this in child scripts for NPC-specific ink variables
+# Override this in child scripts for NPC-specific ink variables
 func _build_ink_variables() -> Dictionary:
 	var vars := {}
 	if not required_item.is_empty():

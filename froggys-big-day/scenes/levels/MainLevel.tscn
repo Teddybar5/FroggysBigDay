@@ -16,8 +16,11 @@
 [ext_resource type="Script" uid="uid://b817bd38b4kjo" path="res://writing/ink_dialogue_manager.gd" id="9_qd7ug"]
 [ext_resource type="Script" uid="uid://eop8wk11brc2" path="res://addons/inkgd/ink_player.gd" id="10_dt23x"]
 [ext_resource type="PackedScene" uid="uid://cx12jlngqg8e1" path="res://scenes/Items/fly.tscn" id="10_fpd5e"]
+[ext_resource type="Texture2D" uid="uid://duf5b76tbekry" path="res://assets/art/sprites/farmhouse.png" id="11_pfyi3"]
 [ext_resource type="Shader" uid="uid://d11lkdsbrqmy6" path="res://scenes/levels/MainLevel.gdshader" id="11_qb1ua"]
 [ext_resource type="Script" uid="uid://dtjfgsnlrmliv" path="res://scripts/filter.gd" id="12_1x1s3"]
+[ext_resource type="Texture2D" uid="uid://caqk5r2pxe5vd" path="res://assets/art/sprites/well.png" id="12_pqxyo"]
+[ext_resource type="Resource" uid="uid://dkms40ys367iu" path="res://writing/tempInk.ink.json" id="12_sqrxc"]
 [ext_resource type="PackedScene" uid="uid://cc32ueq3ht6g5" path="res://scenes/ui/miniMap.tscn" id="14_qd7ug"]
 [ext_resource type="PackedScene" uid="uid://6snwrejtmlib" path="res://scenes/ui/QuestMenu.tscn" id="14_viy5o"]
 [ext_resource type="Texture2D" uid="uid://cvi8165y3tm2k" path="res://assets/art/sprites/Plum_tree.png" id="21_hfayo"]
@@ -140,6 +143,8 @@ offset_bottom = -49.003998
 alignment = 1
 
 [node name="QuestMenu" parent="." unique_id=968596364 instance=ExtResource("14_viy5o")]
+offset = Vector2(0, -55.815)
+transform = Transform2D(1, 0, 0, 1, 0, -55.815)
 
 [node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=149157291]
 layer = 2

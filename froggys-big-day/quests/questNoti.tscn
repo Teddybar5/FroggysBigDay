@@ -1,26 +1,54 @@
 [gd_scene format=3 uid="uid://yvc3tdptu0hq"]
 
 [ext_resource type="Script" uid="uid://b5ct3hi3j25he" path="res://quests/quest_noti.gd" id="1_jrvdy"]
+[ext_resource type="Texture2D" uid="uid://dalymx4qluvjm" path="res://assets/art/UI/questnotifback.png" id="2_wwfax"]
+[ext_resource type="FontFile" uid="uid://dxqntrflqsbdy" path="res://assets/fonts/Jacquard24-Regular.ttf" id="3_o86rm"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jt4gd"]
+
+[sub_resource type="FontVariation" id="FontVariation_yvbvk"]
+base_font = ExtResource("3_o86rm")
 
 [node name="QuestNotification" type="CanvasLayer" unique_id=8449116]
 script = ExtResource("1_jrvdy")
 
 [node name="Panel" type="PanelContainer" parent="." unique_id=436497519]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -72.0
-offset_top = -46.5
-offset_right = 72.0
-offset_bottom = 46.5
+anchors_preset = -1
+anchor_left = 0.4125
+anchor_top = 0.45555556
+anchor_right = 0.675
+anchor_bottom = 0.5888889
+offset_left = 96.0
+offset_top = 1.5
+offset_right = -264.0
+offset_bottom = -49.5
 grow_horizontal = 2
 grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxEmpty_jt4gd")
+metadata/_edit_use_anchors_ = true
 
 [node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=291102142]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="Panel/MarginContainer" unique_id=546021673]
+[node name="TextureRect" type="TextureRect" parent="Panel/MarginContainer" unique_id=820307800]
 layout_mode = 2
-text = "New Quest Added!"
+texture = ExtResource("2_wwfax")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/MarginContainer" unique_id=1873337285]
+layout_mode = 2
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 70
+theme_override_constants/margin_bottom = 40
+
+[node name="Label" type="Label" parent="Panel/MarginContainer/MarginContainer" unique_id=546021673]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.80784315, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_y = 5
+theme_override_fonts/font = SubResource("FontVariation_yvbvk")
+theme_override_font_sizes/font_size = 111
+text = "New Quest!"

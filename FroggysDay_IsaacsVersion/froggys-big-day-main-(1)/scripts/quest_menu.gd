@@ -13,7 +13,13 @@ extends CanvasLayer
 
 @onready var main_quest: VBoxContainer = $BackgroundContainer/MarginContainer/HBoxContainer/MainQuest
 @onready var side_quest: VBoxContainer = $BackgroundContainer/MarginContainer/HBoxContainer/SideQuest
-@onready var side_tab: VBoxContainer = $"BackgroundContainer/MarginContainer/HBoxContainer/Side Tab"
+
+@onready var left_side_tab: HBoxContainer = $BackgroundContainer/MarginContainer/HBoxContainer/LeftHBoxContainer
+@onready var right_side_tab: HBoxContainer = $BackgroundContainer/MarginContainer/HBoxContainer/RightHBoxContainer
+
+@onready var mainButleft: TextureButton = $BackgroundContainer/MarginContainer/HBoxContainer/LeftHBoxContainer/Main
+@onready var mainButright: TextureButton = $BackgroundContainer/MarginContainer/HBoxContainer/RightHBoxContainer/Main
+var is_on_left: bool = false
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 
@@ -22,6 +28,10 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	#close_button.pressed.connect(close_menu)
 	#quest_list.item_selected.connect(_on_quest_selected)
+	
+	mainButleft.pressed.connect(_on_tab_pressed.bind(true))
+	mainButright.pressed.connect(_on_tab_pressed.bind(false))
+	_updateMainTab(true)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("toggle_quest_menu"):
@@ -30,14 +40,16 @@ func _unhandled_input(event: InputEvent) -> void:
 			animated_sprite_2d.play("Close")
 			main_quest.hide()
 			side_quest.hide()
-			side_tab.hide()
+			right_side_tab.hide()
+			left_side_tab.hide()
 			await animated_sprite_2d.animation_finished
 			quest_menu.hide()
 		else:
 			quest_menu.show()
 			animated_sprite_2d.play("Open")
 			await animated_sprite_2d.animation_finished
-			side_tab.show()
+			left_side_tab.show()
+			right_side_tab.show()
 			main_quest.show()
 			
 		#toggle_menu()
@@ -103,7 +115,22 @@ func _unhandled_input(event: InputEvent) -> void:
 	#description_label.text = ""
 	#for child in objectives_box.get_children():
 		#child.queue_free()
-
+		
+func _updateMainTab(show_left: bool) -> void:
+	mainButleft.modulate.a = 1.0 if show_left else 0.0
+	mainButleft.disabled = not show_left
+	mainButleft.mouse_filter = Control.MOUSE_FILTER_STOP if show_left else Control.MOUSE_FILTER_IGNORE
+	
+	mainButright.modulate.a = 0.0 if show_left else 1.0
+	mainButright.disabled = show_left
+	mainButright.mouse_filter = Control.MOUSE_FILTER_IGNORE if show_left else Control.MOUSE_FILTER_STOP
+		
+func _on_tab_pressed(pressed: bool) -> void:
+	if pressed == is_on_left:
+		return
+	
+	is_on_left = pressed
+	_updateMainTab(is_on_left)
 
 func _on_side_pressed() -> void:
 	side_quest.show()
@@ -117,6 +144,7 @@ func _on_close_button_pressed() -> void:
 	animated_sprite_2d.play("Close")
 	main_quest.hide()
 	side_quest.hide()
-	side_tab.hide()
+	right_side_tab.hide()
+	left_side_tab.hide()
 	await animated_sprite_2d.animation_finished
 	quest_menu.hide()

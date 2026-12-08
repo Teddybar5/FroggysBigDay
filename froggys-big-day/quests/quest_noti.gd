@@ -1,7 +1,7 @@
 extends CanvasLayer
 
 @onready var panel: PanelContainer = $Panel
-@onready var label: Label = $Panel/MarginContainer/Label
+@onready var label: Label = $Panel/MarginContainer/MarginContainer/Label
 
 var tween: Tween
 

@@ -1,13 +1,14 @@
 extends CanvasLayer
 
 @onready var panel: Control = $Panel
-@onready var quest_list: ItemList = $Panel/MarginContainer/VBoxContainer/HSplitContainer/MainQuests/QuestList
+@onready var quest_list: ItemList = $Panel/TextureRect/MarginContainer/VBoxContainer/HSplitContainer/MainMarginContainer/MainVBoxContainer/MainQuests/QuestList
 @onready var close_button: TextureButton = $Panel/CloseButton
 
+
 # New: details panel references
-@onready var quest_name_label: Label = $Panel/MarginContainer/VBoxContainer/HSplitContainer/MainQuests/QuestDetails/QuestName
-@onready var description_label: RichTextLabel = $Panel/MarginContainer/VBoxContainer/HSplitContainer/MainQuests/QuestDetails/Description
-@onready var objectives_box: VBoxContainer = $Panel/MarginContainer/VBoxContainer/HSplitContainer/MainQuests/QuestDetails/Objectives
+@onready var quest_name_label: Label = $Panel/TextureRect/MarginContainer/VBoxContainer/HSplitContainer/MainMarginContainer/MainVBoxContainer/MainQuests/Button/QuestDetails/QuestName
+@onready var description_label: RichTextLabel = $Panel/TextureRect/MarginContainer/VBoxContainer/HSplitContainer/MainMarginContainer/MainVBoxContainer/MainQuests/Button/QuestDetails/Description
+@onready var objectives_box: VBoxContainer = $Panel/TextureRect/MarginContainer/VBoxContainer/HSplitContainer/MainMarginContainer/MainVBoxContainer/MainQuests/Button/QuestDetails/Objectives
 
 func _ready() -> void:
 	#Keep working while the game is paused
