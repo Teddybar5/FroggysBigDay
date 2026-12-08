@@ -93,14 +93,25 @@ func run_dialogue() -> void:
 
 	if not quest_id.is_empty():
 		await get_tree().create_timer(quest_delay).timeout
-		QuestManager.accept_quest(quest_id)
+		if _can_turn_in():
+			player_character.inventory.erase(required_item)  # remove this line to keep the item
+			QuestManager.complete_quest(quest_id)
+		else:
+			QuestManager.accept_quest(quest_id)
 
 	player_character.can_move = true
 	dialogue_scroll_box.hide()
 	is_talking = false
 
 
-# Override this in child scripts for NPC-specific ink variables
+func _can_turn_in() -> bool:
+	return (
+		not required_item.is_empty()
+		and QuestManager.is_active(quest_id)
+		and required_item in player_character.inventory
+	)
+
+#Override this in child scripts for NPC-specific ink variables
 func _build_ink_variables() -> Dictionary:
 	var vars := {}
 	if not required_item.is_empty():
