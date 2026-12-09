@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Quest" format=3 uid="uid://cdkemufjrrnbo"]
+
+[ext_resource type="Script" uid="uid://cqchtwqel3tem" path="res://quests/quest.gd" id="1_gpxqk"]
+
+[resource]
+script = ExtResource("1_gpxqk")
+id = "rabbit_contract"
+title = "The Contract"
+description = "Find out more about the alleged contract and if there's more to the carrots story than meets the eye."
+objectives = Array[String](["Talk to Grandpa Piggy about the contract", "Report back to Rabbit"])
+image_path = "res://assets/art/sprites/Contract_icon.png"

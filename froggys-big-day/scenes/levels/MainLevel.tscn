@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://ufldavpw5g0t" path="res://scenes/characters/npc_1.tscn" id="3_u0b8w"]
 [ext_resource type="PackedScene" uid="uid://fl7st6i3hin4" path="res://scenes/characters/npc_2.tscn" id="5_7yo45"]
 [ext_resource type="Texture2D" uid="uid://d1rivvlwo5bjn" path="res://assets/art/sprites/AppleTree.png" id="5_pfyi3"]
+[ext_resource type="PackedScene" uid="uid://duv7a4bli1osq" path="res://scenes/Items/carrots.tscn" id="5_pqxyo"]
 [ext_resource type="PackedScene" uid="uid://7crckt4mcknp" path="res://scenes/characters/npc_0.tscn" id="6_3ijqg"]
 [ext_resource type="PackedScene" uid="uid://brtfdeeglmijt" path="res://scenes/ui/DialogueScrollBox.tscn" id="6_32pff"]
 [ext_resource type="PackedScene" uid="uid://dhpsnoy3sryjx" path="res://scenes/Items/flower_0.tscn" id="6_214bh"]
@@ -64,7 +65,11 @@ required_item = "Gems"
 position = Vector2(83, 572)
 scale = Vector2(2.5, 2.5)
 dialogue_knot = "grandpa"
-required_item = "Gems"
+quest_id = "grandpa_carrots"
+required_item = "carrots"
+
+[node name="Carrots" parent="." unique_id=381209985 instance=ExtResource("5_pqxyo")]
+position = Vector2(156, -141.99998)
 
 [node name="AppleTree" type="Sprite2D" parent="." unique_id=1464896848]
 position = Vector2(-2, -158)
@@ -78,6 +83,8 @@ texture = ExtResource("21_hfayo")
 position = Vector2(67, -132)
 scale = Vector2(1.7064183, 1.6595985)
 dialogue_knot = "rabbit"
+quest_id = "rabbit_contract"
+required_item = "contract"
 
 [node name="Flower0" parent="." unique_id=1809817678 groups=["minimap_item"] instance=ExtResource("6_214bh")]
 position = Vector2(122, 104)

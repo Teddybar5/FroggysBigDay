@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Quest" format=3 uid="uid://cdivl8rip73fy"]
+
+[ext_resource type="Script" uid="uid://cqchtwqel3tem" path="res://quests/quest.gd" id="1_wwpv6"]
+
+[resource]
+script = ExtResource("1_wwpv6")
+id = "grandpa_carrots"
+title = "The Stolen Carrots"
+description = "Grandpa Piggy claims the rabbit stole his carrots - help get them back!"
+objectives = Array[String](["Find the rabbit", "Get the carrots", "Return the carrots to Grandpa Piggy"])
+image_path = "res://assets/art/sprites/Carrots_icon.png"

@@ -11,6 +11,7 @@ class_name InkDialogueManager extends Node
 @onready var player_choice: RichTextLabel = $"../CanvasLayer/DialogueScrollBox/Panel/VBoxContainer/playerChoice"
 @onready var skill_check_manager: SkillCheckManager = $"../SkillCheckManager"
 @onready var player_character: Player = $"../PlayerCharacter"
+@onready var carrots: Sprite2D = $"../Carrots"
 
 @onready var ink_player = $InkPlayer
 
@@ -112,5 +113,7 @@ func _handle_tags(tags: Array) -> void:
 			QuestManager.accept_quest(tag.trim_prefix("quest:").strip_edges())
 		elif tag.begins_with("give:"):
 			player_character.inventory.append(tag.trim_prefix("give:").strip_edges())
+			if (tag.trim_prefix("give:").strip_edges() == "carrots"):
+				carrots.queue_free()
 			
 	await get_tree().create_timer(pause).timeout

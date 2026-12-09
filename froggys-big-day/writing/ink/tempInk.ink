@@ -31,8 +31,16 @@ VAR grandpa_quest_accepted = false
 VAR rabbit_quest_accepted = false
 VAR carrots_returned = false
 
+// checks for if the quest is completed
+VAR grandpa_1_done = false
+VAR grandpa_active = false
+VAR piggy_1_done = false
+VAR rabbit_1_done = false
+
 // ---------- Set from Godot before each conversation ----------
 VAR has_gems = false
+VAR has_carrots = false
+VAR has_contract = false
 
 // ---------- Used by the dialogue manager ----------
 VAR success = false
@@ -72,7 +80,7 @@ Piggy: Do you mind helping me get something? I left my sack of gems behind Grand
 -
 ~ intro_done = true
 // TASK: Recover Piggy's Wallet from the Barn. REWARD: 100 currency.
-Piggy: Well that's darn great! Get it for me and I can get you a reward! # quest: piggy_gems # speaker: Piggy
+Piggy: Well that's darn great! # quest: piggy_gems # speaker: Piggy
 -> DONE
 
 === piggy_reminder ===
@@ -115,7 +123,15 @@ You come across a bag overflowing with gems, that seems to be almost buried behi
 { not carrots_returned:
     -> grandpa_carrots_check
 }
--> grandpa_idle
+{ grandpa_active:
+    -> grandpa_idle_during_quest
+}
+{   grandpa_1_done: 
+    
+    -> grandpa_idle_general
+    
+
+}
 
 // First interaction and during the intro quest
 === grandpa_chat ===
@@ -198,27 +214,68 @@ Grandpa Piggy: Howdy! Did you get my carrots? # speaker: Grandpa
     Grandpa Piggy: Oh well, hopefully I won't see him again over here. It really is scary seeing that guy outside my window at night. # speaker: Grandpa
     -> DONE
 * {Contract and BadTermsRabbit} [He definitely wasn't happy about giving them over. He mentioned something about a contract also?]
-    Grandpa Piggy: HA! That guy can't read. He thinks all he had to do was fix my wagon. It said at the bottom clear as day that he'd only get those carrots  # speaker: Grandpa
-    -> DONE
+    Grandpa Piggy: HA! We agreed that I would give him seeds for carrots, not carrots themselves. I tried giving them to him and he refused! Not my fault he can't read!  # speaker: Grandpa
+    
 * {NuetralTermsRabbit} [I promised to help him out and he gave them to me]
-    Grandpa Piggy: Good that it worked, but I'd warn you not have any more dealings with him than you can help. He's an awfully shady character around here. # speaker: Grandpa
-    -> DONE
+    Grandpa Piggy: Well that's just great! Thanks again for getting them to me.  # speaker: Grandpa
+-
+~ grandpa_1_done = true
+~ grandpa_active = false
+->DONE
 
 === grandpa_contract ===
-    Grandpa Piggy: What contract? # speaker: Grandpa
-- (contract)
-* [You know what contract.]
-    Grandpa Piggy: Whatever he's been telling you, I can promise you it's a pack of lies. # speaker: Grandpa
-->contract
-* [I mean the deal you made with him to sell him carrots in return for him fixing your wagon.]
-    Grandpa Piggy: Oh, that contract! 
+{rabbit_quest_accepted:
+    Grandpa Piggy: Contract? Ooh! You want to hear somethin funny? I said that I would give him carrot SEEDS for fixin my wagon. I tried explaining that to him when he came up all aggitated talkin bout some "You said you would give me more than this" yada, yada. He can't read I guess! # speaker: Grandpa # give: contract
+    -else:
+    Grandpa Piggy: Contract? Ooh! You want to hear somethin funny? I said that I would give him carrot SEEDS for fixin my wagon. I tried explaining that to him when he came up all aggitated talkin bout some "You said you would give me more than this" yada, yada. He can't read I guess! # speaker: Grandpa
+}
+*[I didn't realize]
+    Grandpa Piggy: It's okay! Don't let him get in your head.  # speaker: Grandpa
+*[You should have made it clearer]
+    Grandpa Piggy: How else am I supposed to say the word "seeds"?  # speaker:  Grandpa
+-
+
+Grandpa Piggy: Anyhow, did you get my carrots back? # speaker:  Grandpa
+
+*{Carrots}[Keep the carrots]
+    Player: You know, I actually didn't. # speaker: Player
+    Grandpa Piggy: So you came back to chitchat? Or he didn't give them to you?  # speaker: Grandpa
+    **[I don't feel like giving them back after what you told me]
+        Grandpa Piggy: Can't show no damn respect to someone older than you can you? Mabye you can make it up sometime. See ya! # speaker: Grandpa
+    **[I just couldn't get them, thought I'd let you know]
+        Grandpa Piggy: Well, that's unfortunate. I'll see you again sometime!  # speaker: Grandpa
+    --
+*{Carrots}[Give back the carrots]
+Player: Yeah, here you go. # speaker: Player
+    ~ Carrots = false
+    ~ carrots_returned = true
+    Grandpa Piggy: Thank you sir! You're one of the good ones for sure! Come back anytime.  # speaker: Grandpa
+*{!Carrots}[No, I didn't]
+Player: He didn't give them to me. I don't think it's a bad thing after what you told me.  # speaker: Player
+Grandpa Piggy: You kids are all the same! # speaker: Grandpa
+Player: I'm 43. # speaker: Player
+
+-
+~ grandpa_1_done = true
+~ grandpa_active = false
 -> DONE
 
-=== grandpa_idle ===
+=== grandpa_idle_during_quest ===
 // TODO: placeholder
 Grandpa Piggy: Thanks again for the help, Frog! # speaker: Grandpa
 -> DONE
 
+=== grandpa_idle_general ===
+Grandpa Piggy: Hey Frog, how's it hanging?  # speaker: Grandpa
+
+*[It's going pretty good]
+    Grandpa Piggy: That's great! If you don't mind, I'm contemplating right now, but have a good one! # speaker: Grandpa
+*[I'm still a little unsure how I got here]
+    Grandpa Piggy: Well when a daddy frog and a mommy frog love eachother very much...HA! I'm joking. # speaker: Grandpa
+*[I can feel the static engulfing me]
+    Grandpa Piggy: That's a weird thing to say! # speaker: Grandpa
+-
+->DONE
 
 // ============================================================
 // RABBIT
@@ -226,13 +283,19 @@ Grandpa Piggy: Thanks again for the help, Frog! # speaker: Grandpa
 === rabbit ===
 { not grandpa_quest_accepted:
     // TODO: placeholder
-    Rabbit: Greetings, Frog. # speaker: Rabbit
+    Rabbit: Greetings, Frog. Unfortunately I'm busy right now, come back later. 
     -> DONE
 }
-{ GoodTermsRabbit or BadTermsRabbit or NuetralTermsRabbit:
+{ (GoodTermsRabbit or BadTermsRabbit or NuetralTermsRabbit) && !grandpa_1_done && !rabbit_1_done:
     -> rabbit_after
 }
--> rabbit_first
+{ (!grandpa_1_done):
+    -> rabbit_first
+}
+{ grandpa_1_done: 
+    ->rabbit_conclusion
+
+}
 
 === rabbit_first ===
 Rabbit: Greetings, Frog. What brings your business here? # speaker: Rabbit
@@ -294,14 +357,33 @@ Rabbit: Greetings, Frog. What brings your business here? # speaker: Rabbit
 
 === rabbit_after ===
 // TODO: placeholder
-{ GoodTermsRabbit:
-    Rabbit: Did you talk to him? Tell me what he says! # speaker: Rabbit
-- else:
-    Rabbit: What do you want now? # speaker: Rabbit
+{
+    - GoodTermsRabbit :
+        Rabbit: Talk to him and tell me what he says! # speaker: Rabbit
+    - BadTermsRabbit:
+        Rabbit: Get away from me dude. I don't want anything to do with you. # speaker: Rabbit
+    - else: 
+        Rabbit: I don't have anything for you right now. # speaker: Rabbit
 }
+->DONE
+
+== rabbit_conclusion
+{
+    - GoodTermsRabbit :
+        Rabbit: Have you talked to him? # speaker: Rabbit
+        Player: Yeah, he said he only promised to give you carrot seeds. # speaker: Player
+        Rabbit: Augh thats trash man! Hey, thanks for sticking up for me. # speaker: Rabbit
+        Player: Anytime. # speaker: Player
+        ~ rabbit_1_done = true
+    - BadTermsRabbit:
+        Rabbit: Don't talk to me bro. # speaker: Rabbit
+        ~ rabbit_1_done = true
+    - else: 
+        Rabbit: Hey, I don't have anything for you right now. Talk later. # speaker: Rabbit
+        ~ rabbit_1_done = true
+}
+
 -> DONE
-
-
 // ============================================================
 // QUEST BOARD
 // ============================================================

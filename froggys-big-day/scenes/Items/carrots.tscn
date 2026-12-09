@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://duv7a4bli1osq"]
+
+[ext_resource type="Texture2D" uid="uid://cuyyuyppttnwp" path="res://assets/art/sprites/carrots.png" id="1_ellt8"]
+
+[node name="Carrots" type="Sprite2D" unique_id=381209985 groups=["minimap_item"]]
+scale = Vector2(0.5367622, 0.53013325)
+texture = ExtResource("1_ellt8")
