@@ -105,7 +105,7 @@ Piggy: Thanks again for the help, pal! # speaker: Piggy
 === gems ===
 You come across a bag overflowing with gems, that seems to be almost buried behind the barn
 * [Dig it out]
-    You dig it out, while it takes a second, it is otherwise easy and you get Piggy's gems. # give: Gems
+    You dig it out, while it takes a second, it is otherwise easy and you get Piggy's gems. # give: gems
 -
 -> DONE
 

@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_atwck")
-id = "piggieQuest"
+id = "piggy_gems"
 title = "The Lost Gems"
 description = "Piggie needs her gems! Help find them and bring them back to her!"
 objectives = Array[String](["Find the gems", "Bring the gems to Piggie"])

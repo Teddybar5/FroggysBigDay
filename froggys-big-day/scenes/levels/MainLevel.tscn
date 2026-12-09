@@ -19,7 +19,6 @@
 [ext_resource type="PackedScene" uid="uid://cx12jlngqg8e1" path="res://scenes/Items/fly.tscn" id="10_fpd5e"]
 [ext_resource type="Shader" uid="uid://d11lkdsbrqmy6" path="res://scenes/levels/MainLevel.gdshader" id="11_qb1ua"]
 [ext_resource type="Script" uid="uid://dtjfgsnlrmliv" path="res://scripts/filter.gd" id="12_1x1s3"]
-[ext_resource type="Resource" uid="uid://dkms40ys367iu" path="res://writing/tempInk.ink.json" id="12_sqrxc"]
 [ext_resource type="PackedScene" uid="uid://cc32ueq3ht6g5" path="res://scenes/ui/miniMap.tscn" id="14_qd7ug"]
 [ext_resource type="PackedScene" uid="uid://6snwrejtmlib" path="res://scenes/ui/QuestMenu.tscn" id="14_viy5o"]
 [ext_resource type="Texture2D" uid="uid://cvi8165y3tm2k" path="res://assets/art/sprites/Plum_tree.png" id="21_hfayo"]
@@ -58,8 +57,8 @@ scale = Vector2(1.5, 1.5)
 position = Vector2(471.00006, 112.00003)
 scale = Vector2(2.5, 2.5)
 dialogue_knot = "piggy"
-quest_id = "piggieQuest"
-required_item = "Gems"
+quest_id = "piggy_gems"
+required_item = "gems"
 
 [node name="Grandpa" parent="." unique_id=1134941551 groups=["minimap_npc"] instance=ExtResource("6_3ijqg")]
 position = Vector2(83, 572)
@@ -93,7 +92,7 @@ position = Vector2(122, 104)
 position = Vector2(646, 725)
 scale = Vector2(1.4496257, 1.4275)
 dialogue_knot = "gems"
-item_name = "Gems"
+item_name = "gems"
 
 [node name="fly" parent="." unique_id=643904549 groups=["minimap_item"] instance=ExtResource("10_fpd5e")]
 position = Vector2(229.15, 338.8)
@@ -120,7 +119,6 @@ story_path = "uid://dkms40ys367iu"
 
 [node name="InkPlayer" type="Node" parent="INKDialogueManager" unique_id=507403460]
 script = ExtResource("10_dt23x")
-ink_file = ExtResource("12_sqrxc")
 metadata/_custom_type_script = "uid://eop8wk11brc2"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1929615817]
